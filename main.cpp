@@ -4,24 +4,33 @@ constexpr int N_ELEMENTS = 100;
 
 int main()
 {
-    int *b = new int[NELEMENTS];  // A konstans neve N_ELEMENTS, nem NELEMENTS
-    std::cout << '1-100 ertekek duplazasa' //dupla idezojel kell, nem szimpla, hianyzik a pontosvesszo
-    for (int i = 0;) //Hianyzik a ciklusfeltetel es a leptetes
+    // Dinamikus memoriafoglalas
+    int *b = new int[N_ELEMENTS]; // Javitva: N_ELEMENTS
+    
+    std::cout << "1-100 ertekek duplazasa" << std::endl; // Javitva: " ;
+    
+    for (int i = 0; i < N_ELEMENTS; i++) // Javitva: feltetel es leptetes
     {
-        b[i] = i * 2;
+        b[i] = (i + 1) * 2;
     }
-    for (int i = 0; i; i++) //A feltetel csak i, be se lep a ciklusba. Hianyzik a kiiratasnal a tenyleges ertek es a pontosvesszo
+    
+    for (int i = 0; i < N_ELEMENTS; i++) // Javitva: feltetel
     {
-        std::cout << "Ertek:"
+        std::cout << "Ertek: " << b[i] << std::endl; // Javitva: ertek kiirasa
     }    
+    
     std::cout << "Atlag szamitasa: " << std::endl;
-    int atlag;  //Nincs kezdoertek, atlaghoz jobb a double
-    for (int i = 0; i < N_ELEMENTS, i++) //Vesszo van pontosvesszo helyett az i++ elott
+    double atlag = 0; // Javitva: inicializalas 0-ra, double tipus
+    
+    for (int i = 0; i < N_ELEMENTS; i++) // Javitva: ;
     {
-        atlag += b[i]  //Hianyzik a pontosvesszo
+        atlag += b[i]; // Javitva: ;
     }
+    
     atlag /= N_ELEMENTS;
     std::cout << "Atlag: " << atlag << std::endl;
+    
+    delete[] b; // Javitva: memoria felszabaditas
+    
     return 0;
-    //A new utan nincs delete[] b;
 }
