@@ -29,6 +29,8 @@ int main()
     
     atlag /= N_ELEMENTS;
     std::cout << "Atlag: " << atlag << std::endl;
+
+    std::cout << "HA igy nevet a programozo IF IF IF vicc haha" << atlag << std::endl;
     
     delete[] b; // Javitva: memoria felszabaditas
     
